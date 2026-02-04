@@ -1,0 +1,8 @@
+
+Project settings
+model_path: "models/yolov8s.pt"
+device: "cuda"  # or "cpu"
+conf_threshold: 0.4
+iou_threshold: 0.5
+videosource: "data/samplevideo.mp4"  # or 0 for webcam
+output_dir: "outputs"

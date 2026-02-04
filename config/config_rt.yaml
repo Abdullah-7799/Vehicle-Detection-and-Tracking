@@ -1,0 +1,9 @@
+# Real-time optimized configuration
+model_path: "models/yolov8s.pt"
+device: "auto"  # Changed to auto for GPU detection
+confidence_threshold: 0.5
+video_source: "data/carsample.mp4"  # Changed to video file
+save_output: True  # Enable saving output
+output_path: "data/output_video.mp4"
+resize_width: 416
+resize_height: 416
