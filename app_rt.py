@@ -10,7 +10,7 @@ project_root = Path(__file__).parent
 
 def main_simple():
     # Load model
-    model = YOLO(r'e:\Project\Embedded\embedded-vision-presentation\models\yolov8s.pt')
+    model = YOLO(r'e:\Project\models\yolo\yolov10n.pt')
     
     # Video file
     video_path = project_root / 'data' / 'carsample.mp4'
