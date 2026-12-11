@@ -1,63 +1,78 @@
-# Embedded Vision Project - Vehicle Detection System
+# Vehicle Detection & Tracking System
 
-A complete embedded vision system for real-time vehicle detection using YOLOv8.
+A video-based computer vision project using a pretrained YOLOv8 model and ByteTrack. No custom model training is required.
 
 ## Features
 
-- Real-time vehicle detection from video files
-- Proper bounding box scaling for different video resolutions
-- Performance monitoring with FPS display
-- Interactive controls (pause, save frames, fast forward, rewind)
-- Comprehensive logging and debugging
+- Automatically discovers **all supported video files** placed directly in `data/`.
+- Downloads the pretrained `yolov8s.pt` weights automatically on first run when they are not already cached by Ultralytics.
+- Detects cars, motorcycles, buses, and trucks (COCO classes).
+- Tracks detected vehicles across frames and displays tracker IDs with bounding boxes.
+- Shows frame number, live FPS, current vehicle counts, and unique tracked IDs.
+- Saves an annotated MP4 for each processed input video in `outputs/`.
+- Writes a batch summary to `outputs/processing_summary.csv`.
 
-## Project Structure
+> Tracking IDs are tracker identities, not guaranteed permanent real-world identities. The unique-ID totals are useful estimates and can be affected by occlusion, camera cuts, or tracker ID reuse.
 
-embedded_vision_project/
-├── app_rt.py # Main application
+## Project structure
+
+```text
+car-detection-master/
+├── app_rt.py
+├── data/                 # Put one or more input videos here
+├── outputs/              # Annotated videos, screenshots, CSV summary
+├── config/
 ├── utils/
-│ ├── preprocessing.py # Image preprocessing
-│ ├── visualization.py # Bounding box drawing
-│ └── logger.py # Logging configuration
-├── models/
-│ └── yolov8s.pt # YOLO model weights
-├── data/
-│ └── carsample.mp4 # Input video file
-└── outputs/
-└── screenshots/ # Saved frames
+├── requirements.txt
+└── README.md
+```
 
-## Installation
+## Setup
 
-1. Clone the repository
-2. Install dependencies:
+Python 3.10–3.12 is recommended.
+
+```bash
+python -m venv .venv
+```
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+Linux/macOS:
+
+```bash
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+## Run
+
+1. Copy any number of videos into the `data/` folder. Supported extensions: `.mp4`, `.avi`, `.mov`, `.mkv`, `.m4v`, `.mpeg`, `.mpg`, `.wmv`, and `.webm`.
+2. Run:
+
    ```bash
-   pip install -r requirements.txt
+   python app_rt.py
    ```
 
-Usage
-Place your video file in the data/ directory
+3. The application processes each video in filename order. The first run may download `yolov8s.pt` automatically; an internet connection is needed for this initial download unless the weights are already cached.
+4. Find annotated videos and the CSV report in `outputs/`.
 
-Run the application:
-```
-bash
-python app_rt.py
-```
+## Keyboard controls
 
-Controls
-q - Quit application
+- `SPACE`: pause/resume the current video
+- `N`: skip the current video and continue with the next one
+- `S`: save a screenshot of the current annotated frame
+- `Q`: stop the batch and exit
 
-p - Pause/Resume video
+## Notes and current scope
 
-s - Save current frame
-
-f - Fast forward 100 frames
-
-r - Rewind 100 frames
-
-d - Toggle debug mode
-
-Model
-Uses YOLOv8s model for optimal balance between speed and accuracy. The model automatically handles different input resolutions and properly scales bounding boxes back to original dimensions.
-
-text
-
-## 🎯 **Key Fixes in This Version:**
+- Videos are discovered directly inside `data/` (not recursively in nested folders).
+- The camera view in the supplied highway example has opposing traffic flows separated by a central median. This version performs general vehicle detection and multi-object tracking on any input video.
+- Per-lane counts and direction-specific line-crossing counts require calibrated lane polygons/counting lines for each camera viewpoint. They are intentionally not guessed from arbitrary videos.
+- Output video names are based on input filenames, with `_tracked` appended.
