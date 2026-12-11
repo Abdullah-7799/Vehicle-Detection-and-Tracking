@@ -1,6 +1,6 @@
 # Vehicle Detection & Tracking System
 
-A video-based computer vision project using a pretrained YOLOv8 model and ByteTrack. No custom model training is required.
+A video-based computer vision project using a pretrained YOLO26 model and ByteTrack. No custom model training is required.
 
 ## Features
 
