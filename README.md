@@ -5,7 +5,7 @@ A video-based computer vision project using a pretrained YOLOv8 model and ByteTr
 ## Features
 
 - Automatically discovers **all supported video files** placed directly in `data/`.
-- Downloads the pretrained `yolov8s.pt` weights automatically on first run when they are not already cached by Ultralytics.
+- Downloads the pretrained `yolo26n.pt` weights automatically on first run when they are not already cached by Ultralytics.
 - Detects cars, motorcycles, buses, and trucks (COCO classes).
 - Tracks detected vehicles across frames and displays tracker IDs with bounding boxes.
 - Shows frame number, live FPS, current vehicle counts, and unique tracked IDs.
