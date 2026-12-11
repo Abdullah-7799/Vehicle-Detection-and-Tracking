@@ -13,7 +13,7 @@ from ultralytics import YOLO
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
 OUTPUT_DIR = ROOT / "outputs"
-MODEL_NAME = "yolov8s.pt"  # Ultralytics downloads this checkpoint if it is missing.
+MODEL_NAME = "yolo26s.pt"  # Ultralytics downloads this checkpoint if it is missing.
 CONFIDENCE = 0.35
 IOU = 0.50
 IMAGE_SIZE = 640
