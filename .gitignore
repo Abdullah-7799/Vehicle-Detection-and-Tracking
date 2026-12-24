@@ -2,6 +2,12 @@
 __pycache__/
 *.py[cod]
 *.pt
+*.onnx
+*.engine
 runs/
+data/*
+!data/.gitkeep
 outputs/*
 !outputs/.gitkeep
+models/*
+!models/.gitkeep

@@ -1,8 +1,8 @@
-
-Project settings
-model_path: "models/yolov8s.pt"
-device: "cuda"  # or "cpu"
-conf_threshold: 0.4
-iou_threshold: 0.5
-videosource: "data/samplevideo.mp4"  # or 0 for webcam
-output_dir: "outputs"
+# Main application configuration reference.
+model_path: "yolo26s.pt"
+tracker: "bytetrack.yaml"
+device: "auto"
+conf_threshold: 0.35
+iou_threshold: 0.50
+image_size: 320
+output_dir: outputs
