@@ -1,5 +1,6 @@
 # Vehicle Detection & Tracking — YOLO26-Small
 
+<<<<<<< HEAD
 A video-based vehicle detection and multi-object tracking project built with
 **Ultralytics YOLO26-Small** and **ByteTrack**.
 
@@ -23,6 +24,14 @@ connection is therefore required for the first model download.
 ## Features
 
 - Automatically discovers supported video files placed directly in `data/`.
+=======
+A video-based computer vision project using a pretrained YOLO26 model and ByteTrack. No custom model training is required.
+
+## Features
+
+- Automatically discovers **all supported video files** placed directly in `data/`.
+- Downloads the pretrained `yolo26n.pt` weights automatically on first run when they are not already cached by Ultralytics.
+>>>>>>> 6e5003909b654c859c85d942b05da7905ea1e11a
 - Detects cars, motorcycles, buses, and trucks (COCO classes).
 - Tracks vehicles across frames using ByteTrack.
 - Displays bounding boxes, tracker IDs, current vehicle counts, frame number,
